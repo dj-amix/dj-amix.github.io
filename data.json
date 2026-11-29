@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29T22:46:51.541Z",
+  "updatedAt": "2026-11-29T22:46:55.880Z",
   "updatedBy": "dj-app-v74",
   "packages": {
     "starter": 45000000,
-    "plus": 55000000,
+    "plus": 56000000,
     "signature": 65000000,
     "premium": 75000000,
     "elite": 85000000
