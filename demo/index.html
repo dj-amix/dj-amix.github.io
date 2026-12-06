@@ -1682,6 +1682,12 @@
           });
         }, {threshold: 0.35});
         vids.forEach(function(v){ io.observe(v); });
+        /* Only one package video plays at a time: starting one pauses the rest. */
+        vids.forEach(function(v){
+          v.addEventListener("play", function(){
+            vids.forEach(function(o){ if(o !== v) o.pause(); });
+          });
+        });
       })();
     </script>
 
