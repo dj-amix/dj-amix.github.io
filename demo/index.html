@@ -1312,7 +1312,7 @@
         /* Booked dates (Jalali [y, m, d]) — kept in sync with the DJ app contracts. Booked days look like normal days; tapping one shows "این تاریخ رزرو شده" and it cannot be picked. */
         /* window.BOOKED (not a local var): the sync loader in the second <script>
            block writes it, and isBooked() reads it — a local var would be invisible there. */
-        window.BOOKED = { "1405-9-5": 1, "1405-9-12": 1, "1405-9-13": 1, "1405-9-24": 1, "1405-9-29": 1, "1405-10-3": 1, "1405-11-2": 1, "1406-6-16": 1 };
+        window.BOOKED = { "1405-9-5": 1, "1405-9-12": 1, "1405-9-13": 1, "1405-9-24": 1, "1405-9-29": 1, "1405-10-3": 1, "1405-11-2": 1, "1405-12-18": 1, "1406-1-5": 1, "1406-2-25": 1, "1406-6-16": 1 };
         function isBooked(cur) { return !!(window.BOOKED || {})[cur[0] + "-" + cur[1] + "-" + cur[2]]; }
         var calMsg = document.getElementById("calMsg");
         function showCalMsg(text) { if (calMsg) { calMsg.textContent = text; calMsg.hidden = false; } }
@@ -1640,7 +1640,7 @@
         /* ---------- Live data from data.json (DJ app sync, v73) ---------- */
         var SYNC_DEFAULTS = {
           packages: { starter: 45000000, plus: 55000000, signature: 65000000, premium: 75000000, elite: 85000000 },
-          booked: ["1405-9-5", "1405-9-12", "1405-9-13", "1405-9-24", "1405-9-29", "1405-10-3", "1405-11-2", "1406-6-16"]
+          booked: ["1405-9-5", "1405-9-12", "1405-9-13", "1405-9-24", "1405-9-29", "1405-10-3", "1405-11-2", "1405-12-18", "1406-1-5", "1406-2-25", "1406-6-16"]
         };
         var PKG_SUFFIX = { starter: "بدون نوازنده زنده", plus: "۱ نوازنده زنده", signature: "۲ نوازنده زنده", premium: "۳ نوازنده زنده", elite: "۴ نوازنده زنده" };
         function validSyncData(d){
