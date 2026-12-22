@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T08:39:11.527Z",
-  "updatedBy": "dj-app-v74",
+  "updatedAt": "2026-12-22T07:29:15.000Z",
+  "updatedBy": "muse-2026-12-22",
   "packages": {
-    "starter": 45000000,
-    "plus": 55000000,
-    "signature": 65000000,
-    "premium": 75000000,
-    "elite": 85000000
+    "starter": 50000000,
+    "plus": 60000000,
+    "signature": 70000000,
+    "premium": 80000000,
+    "elite": 90000000
   },
   "booked": [
     "1405-9-5",
