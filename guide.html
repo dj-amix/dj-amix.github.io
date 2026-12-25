@@ -115,26 +115,26 @@
     <style>
       .float-actions { display: none; }
       @media (max-width: 768px) {
-        body { padding-bottom: 84px; }
         .float-actions {
-          display: flex; gap: 12px;
-          position: fixed; bottom: 16px; inset-inline: 16px;
+          display: flex; flex-direction: column; gap: 10px;
+          position: fixed; bottom: 16px; left: 16px;
           z-index: 999;
         }
         .float-actions a {
-          flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
-          min-height: 56px; border-radius: 999px;
-          color: #fff; font-weight: 900; font-size: 16.5px; text-decoration: none;
-          box-shadow: 0 12px 30px rgba(0,0,0,0.5);
-          border: 1px solid rgba(255,255,255,0.25);
+          width: 54px; height: 54px; border-radius: 50%;
+          display: flex; align-items: center; justify-content: center;
+          font-size: 24px; text-decoration: none; color: #fff;
+          box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+          border: 1px solid rgba(255,255,255,0.35);
+          backdrop-filter: blur(6px);
         }
-        .float-call { background: linear-gradient(135deg,#a855f7,#6d28d9); }
-        .float-wa { background: linear-gradient(135deg,#2ee06f,#128c4a); }
+        .float-call { background: rgba(109,40,217,0.92); }
+        .float-wa { background: rgba(18,140,74,0.92); }
       }
     </style>
     <div class="float-actions">
-      <a class="float-call" href="tel:09113418728">📞 تماس</a>
-      <a class="float-wa" href="https://wa.me/989113418728" target="_blank" rel="noopener">💬 واتساپ</a>
+      <a class="float-call" href="tel:09113418728" aria-label="تماس">📞</a>
+      <a class="float-wa" href="https://wa.me/989113418728" target="_blank" rel="noopener" aria-label="واتساپ">💬</a>
     </div>
   </body>
 </html>
