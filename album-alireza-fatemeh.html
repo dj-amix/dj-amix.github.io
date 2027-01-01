@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>آلبوم عروسی علیرضا و فاطمه</title>
+<style>body{font-family:Tahoma,sans-serif;background:#1a0533;color:#fff;text-align:center;padding:20px}
+img,video{width:min(420px,100%);border-radius:16px;margin:10px auto;display:block}
+input{padding:14px;border-radius:12px;border:0;font-size:18px;text-align:center}
+button{padding:14px 28px;border-radius:12px;border:0;background:#7c3aed;color:#fff;font-size:17px;margin-top:10px}
+a.dl{color:#fbbf24;display:block;margin-bottom:18px}</style></head><body>
+<h2>💍 آلبوم عروسی علیرضا و فاطمه</h2>
+<div id="gate"><p>رمز آلبوم رو وارد کنین</p>
+<input id="pw" type="password" inputmode="numeric" placeholder="رمز"><br>
+<button onclick="openAlbum()">باز کردن آلبوم</button><p id="err"></p></div>
+<div id="album"></div>
+<script>
+const _k='lUWgWBUhGRWBCDXGfFV9k74TZkvawpXnWnIRYT4IrP4cnpXWSJCR3J2L0ad_7Eqi3NzQnjcW0YBTSPVC11_tap_buhtig',_h='651cd13517828fec0a66a91fa7ec3521ad8d054d74b5da64fd5838699fd3b754';
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+async function list(dir){
+  const r=await fetch('https://api.github.com/repos/dj-amix/dj-amix-private/contents/'+dir,{headers:{'Authorization':'Bearer '+_k.split('').reverse().join(''),'Accept':'application/vnd.github+json'}});
+  if(!r.ok)return[];return await r.json();
+}
+async function openAlbum(){
+  if(await sha(document.getElementById('pw').value)!==_h){document.getElementById('err').textContent='رمز اشتباهه';return;}
+  document.getElementById('gate').style.display='none';
+  const box=document.getElementById('album');box.innerHTML='<p>در حال بارگذاری...</p>';
+  let html='';
+  for(const dir of ['photos/alireza-fatemeh','videos/alireza-fatemeh']){
+    for(const f of await list(dir)){
+      const r=await fetch(f.url,{headers:{'Authorization':'Bearer '+_k.split('').reverse().join(''),'Accept':'application/vnd.github.raw'}});
+      const blob=await r.blob();const url=URL.createObjectURL(blob);
+      html+=dir.startsWith('photos')?`<img src="${url}">`:`<video src="${url}" controls></video>`;
+      html+=`<a class="dl" href="${url}" download="${f.name}">⬇️ دانلود</a>`;
+    }
+  }
+  box.innerHTML=html||'<p>هنوز عکس و ویدئویی نیومده</p>';
+}
+</script></body></html>
