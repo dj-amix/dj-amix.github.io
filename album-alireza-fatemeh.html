@@ -8,7 +8,7 @@ input{padding:14px;border-radius:12px;border:0;font-size:18px;text-align:center}
 button{padding:14px 28px;border-radius:12px;border:0;background:#7c3aed;color:#fff;font-size:17px;margin-top:10px}
 a.dl{color:#fbbf24;display:block;margin-bottom:18px}</style></head><body>
 <h2>💍 آلبوم عروسی علیرضا و فاطمه</h2>
-<div id="gate"><p>رمز آلبوم رو وارد کنین</p>
+<p id="exp"></p><div id="gate"><p>رمز آلبوم رو وارد کنین</p>
 <input id="pw" type="password" inputmode="numeric" placeholder="رمز"><br>
 <button onclick="openAlbum()">باز کردن آلبوم</button><p id="err"></p></div>
 <div id="album"></div>
@@ -19,7 +19,16 @@ async function list(dir){
   const r=await fetch('https://api.github.com/repos/dj-amix/dj-amix-private/contents/'+dir,{headers:{'Authorization':'Bearer '+_k.split('').reverse().join(''),'Accept':'application/vnd.github+json'}});
   if(!r.ok)return[];return await r.json();
 }
+const EXP=new Date('2027-01-26T00:00:00+03:30');
+function tick(){
+  const ms=EXP-new Date();
+  if(ms<=0){document.getElementById('exp').textContent='⏰ فرصت دانلود تموم شده و آلبوم پاک شده';document.getElementById('gate').style.display='none';return;}
+  const h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000);
+  document.getElementById('exp').textContent='⏰ برای دانلود عکس و ویدئوها '+h+' ساعت و '+m+' دقیقه فرصت دارین؛ بعدش آلبوم خودکار پاک می‌شه';
+}
+tick();setInterval(tick,60000);
 async function openAlbum(){
+  if(new Date()>=EXP)return;
   if(await sha(document.getElementById('pw').value)!==_h){document.getElementById('err').textContent='رمز اشتباهه';return;}
   document.getElementById('gate').style.display='none';
   const box=document.getElementById('album');box.innerHTML='<p>در حال بارگذاری...</p>';
