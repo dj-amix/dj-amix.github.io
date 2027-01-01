@@ -87,7 +87,7 @@ async function handlePhoto(f){
     const x=c.getContext('2d');x.drawImage(bmp,0,0,c.width,c.height);
     const wm=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src='assets/watermark-logo.png';});
     const ww=Math.round(c.width*0.24),wh=Math.round(wm.height*ww/wm.width);
-    x.save();x.globalAlpha=.88;x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=6;
+    x.save();x.globalAlpha=1;x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=6;
     x.drawImage(wm,c.width-ww-14,c.height-wh-12,ww,wh);x.restore();
     const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
     if(!blob)throw new Error('blob');
