@@ -57,7 +57,7 @@ h1{background:linear-gradient(90deg,#f5c451,#ff7ad9,#a78bfa);-webkit-background-
 const msg=document.getElementById('msg'),gal=document.getElementById('gallery');
 function done(t){msg.textContent=t;}
 async function handlePhoto(f){
-  done('در حال ارسال عکس...');
+  done('عکس انتخاب شد: '+f.name+' ('+Math.round(f.size/1024)+'KB)');
   try{await document.fonts.load('40px Allura');}catch(e){}
   try{
     let bmp;
