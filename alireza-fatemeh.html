@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>عروسی علیرضا و فاطمه | DJ AMIX</title>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
+body{margin:0;background:linear-gradient(160deg,#16042e,#3b0a6e 55%,#12021f);color:#fff;min-height:100vh;text-align:center;padding:28px 18px 40px}
+.logo{font-size:15px;letter-spacing:4px;color:#d8b4fe;font-weight:bold}
+h1{font-size:30px;margin:14px 0 4px}
+.date{color:#f5c451;font-size:16px;margin-bottom:14px}
+p{color:#e9e2ff;line-height:1.9;font-size:16px}
+.btn{display:block;width:min(420px,100%);margin:14px auto;padding:18px;border:0;border-radius:16px;font-size:19px;font-weight:bold;cursor:pointer;color:#fff}
+.photo{background:linear-gradient(90deg,#7c3aed,#db2777)}
+.video{background:linear-gradient(90deg,#2563eb,#7c3aed)}
+#msg{color:#86efac;font-weight:bold;min-height:26px}
+#gallery{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+#gallery figure{margin:0;width:46%;max-width:200px}
+#gallery img,#gallery video{width:100%;border-radius:12px;border:2px solid #ffffff33}
+#gallery a{color:#f5c451;font-size:13px;text-decoration:none}
+.foot{margin-top:30px;color:#c4b5fd;font-size:14px}
+.foot a{color:#fff;text-decoration:none;font-weight:bold}
+.test{background:#f5c451;color:#16042e;border-radius:10px;padding:6px 14px;display:inline-block;font-weight:bold;font-size:14px}
+</style>
+</head>
+<body>
+<div class="logo">DJ AMIX</div>
+<h1>عروسی علیرضا و فاطمه</h1>
+<div class="date">۲ بهمن ۱۴۰۵</div>
+<div class="test">نسخه تستی</div>
+<p>عکس و ویدئوهای امشب رو اینجا بفرستین<br>تا برسه دست عروس و داماد ❤️</p>
+<button class="btn photo" onclick="document.getElementById('pf').click()">📸 ارسال عکس</button>
+<button class="btn video" onclick="document.getElementById('vf').click()">🎥 ارسال ویدئو</button>
+<input id="pf" type="file" accept="image/*" multiple hidden>
+<input id="vf" type="file" accept="video/*" hidden>
+<div id="msg"></div>
+<div id="gallery"></div>
+<div class="foot">DJ AMIX | اینستاگرام <a href="https://instagram.com/dj.amix1">@dj.amix1</a></div>
+<script>
+const msg=document.getElementById('msg'),gal=document.getElementById('gallery');
+function done(t){msg.textContent=t;}
+document.getElementById('pf').onchange=e=>{
+  [...e.target.files].forEach(f=>{
+    const img=new Image();
+    img.onload=()=>{
+      const c=document.createElement('canvas');
+      const scale=Math.min(1,1600/img.width);
+      c.width=img.width*scale;c.height=img.height*scale;
+      const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);
+      const fs=Math.max(18,c.width*0.028);
+      x.font='bold '+fs+'px Arial';x.textAlign='right';
+      x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=6;
+      x.fillStyle='rgba(255,255,255,.88)';
+      x.fillText('DJ AMIX',c.width-fs*0.7,c.height-fs*0.7);
+      const url=c.toDataURL('image/jpeg',.9);
+      const fig=document.createElement('figure');
+      fig.innerHTML='<img src="'+url+'"><br><a download="dj-amix-photo.jpg" href="'+url+'">دانلود عکس واترمارک‌دار</a>';
+      gal.prepend(fig);done('عکس رسید، ممنون! ❤️');
+    };
+    img.src=URL.createObjectURL(f);
+  });
+};
+document.getElementById('vf').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(f.size>150*1024*1024){done('ویدئو خیلی بزرگه، کوتاه‌ترش کن');return;}
+  const url=URL.createObjectURL(f);
+  const fig=document.createElement('figure');
+  fig.innerHTML='<video src="'+url+'" controls playsinline></video><br><a download="'+f.name+'" href="'+url+'">دانلود ویدئو</a>';
+  gal.prepend(fig);done('ویدئو رسید، ممنون! ❤️');
+};
+</script>
+</body>
+</html>
