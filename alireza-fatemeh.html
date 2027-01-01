@@ -67,10 +67,19 @@ async function handlePhoto(f){
       file=await heic2any({blob:f,toType:'image/jpeg',quality:.9});
       if(Array.isArray(file))file=file[0];
     }
+    async function decode(blob){
+      try{ return await createImageBitmap(blob); }
+      catch(e){
+        return await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(blob);});
+      }
+    }
     let bmp;
-    try{ bmp=await createImageBitmap(file); }
+    try{ bmp=await decode(file); }
     catch(e){
-      bmp=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file);});
+      done('در حال آماده‌سازی عکس...');
+      let converted=await heic2any({blob:file,toType:'image/jpeg',quality:.9});
+      if(Array.isArray(converted))converted=converted[0];
+      bmp=await decode(converted);
     }
     const scale=Math.min(1,1000/bmp.width);
     const c=document.createElement('canvas');
