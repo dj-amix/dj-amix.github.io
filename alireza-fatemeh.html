@@ -57,7 +57,7 @@ h1{background:linear-gradient(90deg,#f5c451,#ff7ad9,#a78bfa);-webkit-background-
 const msg=document.getElementById('msg'),gal=document.getElementById('gallery');
 function done(t){msg.textContent=t;}
 async function handlePhoto(f){
-  done('عکس انتخاب شد: '+f.name+' ('+Math.round(f.size/1024)+'KB)');
+  done('در حال ارسال عکس...');
   try{await document.fonts.load('40px Allura');}catch(e){}
   try{
     let bmp;
@@ -74,7 +74,9 @@ async function handlePhoto(f){
     x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=6;
     x.fillStyle='rgba(255,255,255,.88)';
     x.fillText('DJ AMIX',c.width-fs*0.7,c.height-fs*0.7);
-    const url=c.toDataURL('image/jpeg',.85);
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+    if(!blob)throw new Error('blob');
+    const url=URL.createObjectURL(blob);
     const fig=document.createElement('figure');
     fig.innerHTML='<img src="'+url+'"><br><a download="dj-amix-photo.jpg" href="'+url+'">دانلود عکس واترمارک‌دار</a>';
     gal.prepend(fig);done('عکس رسید، ممنون! ❤️');
