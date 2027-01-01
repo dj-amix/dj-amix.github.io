@@ -9,7 +9,8 @@
 *{box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
 body{margin:0;background:linear-gradient(160deg,#16042e,#3b0a6e 55%,#12021f);color:#fff;min-height:100vh;text-align:center;padding:28px 18px 40px}
 .hero{width:min(560px,100%);border-radius:18px;border:2px solid #ffffff44;margin-bottom:16px}
-.logo{font-size:15px;letter-spacing:4px;color:#d8b4fe;font-weight:bold}
+.logoimg{width:170px;max-width:55%}
+.igbtn{display:block;width:min(420px,100%);margin:18px auto 0;padding:15px;border-radius:16px;background:linear-gradient(90deg,#f59e0b,#db2777,#7c3aed);color:#fff;font-weight:bold;font-size:17px;text-decoration:none}
 h1{font-size:30px;margin:14px 0 4px}
 .date{color:#f5c451;font-size:16px;margin-bottom:14px}
 p{color:#e9e2ff;line-height:1.9;font-size:16px}
@@ -27,7 +28,7 @@ p{color:#e9e2ff;line-height:1.9;font-size:16px}
 </style>
 </head>
 <body>
-<div class="logo">DJ AMIX</div>
+<img class="logoimg" src="assets/logo-dj-amix.png" alt="DJ AMIX">
 <h1>عروسی علیرضا و فاطمه</h1>
 <div class="date">۲ بهمن ۱۴۰۵ | تالار لوتوس چمخاله</div>
 <div class="test">نسخه تستی</div>
@@ -38,7 +39,8 @@ p{color:#e9e2ff;line-height:1.9;font-size:16px}
 <input id="vf" type="file" accept="video/*" hidden>
 <div id="msg"></div>
 <div id="gallery"></div>
-<div class="foot">DJ AMIX | اینستاگرام <a href="https://instagram.com/dj.amix1">@dj.amix1</a></div>
+<a class="igbtn" href="https://instagram.com/dj.amix1">📷 اینستاگرام DJ AMIX | @dj.amix1</a>
+<div class="foot">بهترین دیجی لاهیجان | رزرو: <a href="https://dj-amix.github.io/">dj-amix.github.io</a></div>
 <script>
 const msg=document.getElementById('msg'),gal=document.getElementById('gallery');
 function done(t){msg.textContent=t;}
