@@ -31,7 +31,7 @@ h1{background:linear-gradient(90deg,#f5c451,#ff7ad9,#a78bfa);-webkit-background-
 @keyframes shine{to{background-position:200%}}
 .btn{animation:pulse 2s infinite;box-shadow:0 8px 30px #db277766}
 @keyframes pulse{50%{transform:scale(1.03)}}
-.spark{position:fixed;top:-10px;animation:fall linear infinite;pointer-events:none;opacity:.85}
+.spark{position:fixed;top:-10px;animation:fall linear infinite;pointer-events:none;opacity:.45}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 .logoimg{filter:drop-shadow(0 0 18px #a855f7aa)}
 </style>
@@ -107,7 +107,7 @@ document.getElementById('vf').addEventListener('change',e=>{
 </script>
 
 <script>
-for(let i=0;i<26;i++){const d=document.createElement('div');d.className='spark';
+for(let i=0;i<12;i++){const d=document.createElement('div');d.className='spark';
 d.textContent=['✨','💜','🎉','⭐'][i%4];
 d.style.left=Math.random()*100+'vw';d.style.fontSize=(12+Math.random()*16)+'px';
 d.style.animationDuration=(6+Math.random()*7)+'s';d.style.animationDelay=(-Math.random()*10)+'s';
