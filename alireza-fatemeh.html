@@ -158,7 +158,7 @@ function sendSong(){
   done('در حال ارسال درخواست...');
   const payload=btoa(unescape(encodeURIComponent(JSON.stringify({song:song,singer:singer,event:'alireza-fatemeh',time:new Date().toISOString()}))));
   ghPut('requests/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.json',payload,'song request','dj-amix.github.io')
-    .then(()=>done('درخواستت رسید 🎵 اگه شد پخشش می‌کنیم'))
+    .then(()=>done('درخواستت رسید 🎵 اگه شد پخشش می‌کنم'))
     .catch(()=>done('ارسال درخواست نشد، دوباره امتحان کن'));
   document.getElementById('song').value='';document.getElementById('singer').value='';
 }
