@@ -62,9 +62,9 @@ h1{background:linear-gradient(90deg,#f5c451,#ff7ad9,#a78bfa);-webkit-background-
 <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
 <script>
 
-const _k='LPKPQl75KPHE52ZFUt65dmBd8c81Vek4MyOmrdyG5ls1tX4K1tBxfsx25po_fiFTkzQKzCXr0YBTSPVC11_tap_buhtig';
+const _k='lUWgWBUhGRWBCDXGfFV9k74TZkvawpXnWnIRYT4IrP4cnpXWSJCR3J2L0ad_7Eqi3NzQnjcW0YBTSPVC11_tap_buhtig';
 async function ghPut(path,base64,message){
-  const r=await fetch('https://api.github.com/repos/dj-amix/dj-amix.github.io/contents/'+path,{
+  const r=await fetch('https://api.github.com/repos/dj-amix/dj-amix-private/contents/'+path,{
     method:'PUT',
     headers:{'Authorization':'Bearer '+_k.split('').reverse().join(''),'Accept':'application/vnd.github+json'},
     body:JSON.stringify({message:message,content:base64})
