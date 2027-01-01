@@ -129,7 +129,7 @@ async function handlePhoto(f){
 document.getElementById('pf').addEventListener('change',e=>{
   const files=[...e.target.files];
   if(!files.length)return;
-  files.forEach(handlePhoto);
+  (async()=>{for(const f of files){await handlePhoto(f);}})();
   e.target.value='';
 });
 document.getElementById('vf').addEventListener('change',async e=>{
