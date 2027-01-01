@@ -85,7 +85,7 @@ async function handlePhoto(f){
     const c=document.createElement('canvas');
     c.width=Math.round(bmp.width*scale);c.height=Math.round(bmp.height*scale);
     const x=c.getContext('2d');x.drawImage(bmp,0,0,c.width,c.height);
-    const wm=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src='assets/watermark-logo.png';});
+    const wm=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src='assets/watermark-logo.png?v=1798845077';});
     const ww=Math.round(c.width*0.24),wh=Math.round(wm.height*ww/wm.width);
     x.save();x.globalAlpha=1;x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=6;
     x.drawImage(wm,c.width-ww-Math.round(c.width*0.045),c.height-wh-Math.round(c.height*0.07),ww,wh);x.restore();
