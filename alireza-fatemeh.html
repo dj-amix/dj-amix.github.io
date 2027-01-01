@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>عروسی علیرضا و فاطمه | DJ AMIX</title>
 <style>
+@font-face{font-family:Allura;src:url(assets/Allura.ttf)}
 *{box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
 body{margin:0;background:linear-gradient(160deg,#16042e,#3b0a6e 55%,#12021f);color:#fff;min-height:100vh;text-align:center;padding:28px 18px 40px}
 .hero{width:min(560px,100%);border-radius:18px;border:2px solid #ffffff44;margin-bottom:16px}
@@ -67,8 +68,8 @@ async function handlePhoto(f){
     const c=document.createElement('canvas');
     c.width=Math.round(bmp.width*scale);c.height=Math.round(bmp.height*scale);
     const x=c.getContext('2d');x.drawImage(bmp,0,0,c.width,c.height);
-    const fs=Math.max(18,c.width*0.028);
-    x.font='bold '+fs+'px Arial';x.textAlign='right';
+    const fs=Math.max(26,c.width*0.045);
+    x.font=fs+'px Allura, cursive';x.textAlign='right';
     x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=6;
     x.fillStyle='rgba(255,255,255,.88)';
     x.fillText('DJ AMIX',c.width-fs*0.7,c.height-fs*0.7);
