@@ -43,35 +43,44 @@ p{color:#e9e2ff;line-height:1.9;font-size:16px}
 <script>
 const msg=document.getElementById('msg'),gal=document.getElementById('gallery');
 function done(t){msg.textContent=t;}
-document.getElementById('pf').onchange=e=>{
-  [...e.target.files].forEach(f=>{
-    const img=new Image();
-    img.onload=()=>{
-      const c=document.createElement('canvas');
-      const scale=Math.min(1,1600/img.width);
-      c.width=img.width*scale;c.height=img.height*scale;
-      const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);
-      const fs=Math.max(18,c.width*0.028);
-      x.font='bold '+fs+'px Arial';x.textAlign='right';
-      x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=6;
-      x.fillStyle='rgba(255,255,255,.88)';
-      x.fillText('DJ AMIX',c.width-fs*0.7,c.height-fs*0.7);
-      const url=c.toDataURL('image/jpeg',.9);
-      const fig=document.createElement('figure');
-      fig.innerHTML='<img src="'+url+'"><br><a download="dj-amix-photo.jpg" href="'+url+'">دانلود عکس واترمارک‌دار</a>';
-      gal.prepend(fig);done('عکس رسید، ممنون! ❤️');
-    };
-    img.src=URL.createObjectURL(f);
-  });
-};
-document.getElementById('vf').onchange=e=>{
+async function handlePhoto(f){
+  done('در حال ارسال عکس...');
+  try{
+    let bmp;
+    try{ bmp=await createImageBitmap(f); }
+    catch(e){
+      bmp=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(f);});
+    }
+    const scale=Math.min(1,1200/bmp.width);
+    const c=document.createElement('canvas');
+    c.width=Math.round(bmp.width*scale);c.height=Math.round(bmp.height*scale);
+    const x=c.getContext('2d');x.drawImage(bmp,0,0,c.width,c.height);
+    const fs=Math.max(18,c.width*0.028);
+    x.font='bold '+fs+'px Arial';x.textAlign='right';
+    x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=6;
+    x.fillStyle='rgba(255,255,255,.88)';
+    x.fillText('DJ AMIX',c.width-fs*0.7,c.height-fs*0.7);
+    const url=c.toDataURL('image/jpeg',.85);
+    const fig=document.createElement('figure');
+    fig.innerHTML='<img src="'+url+'"><br><a download="dj-amix-photo.jpg" href="'+url+'">دانلود عکس واترمارک‌دار</a>';
+    gal.prepend(fig);done('عکس رسید، ممنون! ❤️');
+  }catch(e){ done('این عکس نشد؛ یه عکس دیگه امتحان کن'); }
+}
+document.getElementById('pf').addEventListener('change',e=>{
+  const files=[...e.target.files];
+  if(!files.length)return;
+  files.forEach(handlePhoto);
+  e.target.value='';
+});
+document.getElementById('vf').addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;
   if(f.size>150*1024*1024){done('ویدئو خیلی بزرگه، کوتاه‌ترش کن');return;}
   const url=URL.createObjectURL(f);
   const fig=document.createElement('figure');
   fig.innerHTML='<video src="'+url+'" controls playsinline></video><br><a download="'+f.name+'" href="'+url+'">دانلود ویدئو</a>';
   gal.prepend(fig);done('ویدئو رسید، ممنون! ❤️');
-};
+  e.target.value='';
+});
 </script>
 </body>
 </html>
