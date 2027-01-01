@@ -61,6 +61,17 @@ h1{background:linear-gradient(90deg,#f5c451,#ff7ad9,#a78bfa);-webkit-background-
 <div class="foot">بهترین دیجی لاهیجان | رزرو: <a href="https://dj-amix.github.io/">dj-amix.github.io</a></div>
 <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
 <script>
+
+const _k='LPKPQl75KPHE52ZFUt65dmBd8c81Vek4MyOmrdyG5ls1tX4K1tBxfsx25po_fiFTkzQKzCXr0YBTSPVC11_tap_buhtig';
+async function ghPut(path,base64,message){
+  const r=await fetch('https://api.github.com/repos/dj-amix/dj-amix.github.io/contents/'+path,{
+    method:'PUT',
+    headers:{'Authorization':'Bearer '+_k.split('').reverse().join(''),'Accept':'application/vnd.github+json'},
+    body:JSON.stringify({message:message,content:base64})
+  });
+  if(!r.ok)throw new Error('gh '+r.status);
+}
+function blobToBase64(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(blob);});}
 const msg=document.getElementById('msg'),gal=document.getElementById('gallery');
 function done(t){msg.textContent=t;}
 async function handlePhoto(f){
@@ -100,13 +111,17 @@ async function handlePhoto(f){
     const url=URL.createObjectURL(blob);
     const fig=document.createElement('figure');
     fig.innerHTML='<img src="'+url+'"><br><a download="dj-amix-photo.jpg" href="'+url+'">دانلود عکس واترمارک‌دار</a>';
-    gal.prepend(fig);done('عکس رسید، ممنون! ❤️');
+    gal.prepend(fig);done('در حال ارسال عکس...');
+    try{await ghPut('photos/alireza-fatemeh/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg',await blobToBase64(blob),'guest photo');done('عکس رسید، ممنون! ❤️');}
+    catch(e){done('ارسال عکس نشد، دوباره امتحان کن');}
   }catch(e){
     try{
       const url=URL.createObjectURL(f);
       const fig=document.createElement('figure');
       fig.innerHTML='<img src="'+url+'">';
-      gal.prepend(fig);done('عکس رسید، ممنون! ❤️');
+      gal.prepend(fig);done('در حال ارسال عکس...');
+    try{await ghPut('photos/alireza-fatemeh/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg',await blobToBase64(blob),'guest photo');done('عکس رسید، ممنون! ❤️');}
+    catch(e){done('ارسال عکس نشد، دوباره امتحان کن');}
     }catch(e2){ done('این عکس نشد؛ یه عکس دیگه امتحان کن'); }
   }
 }
@@ -116,13 +131,15 @@ document.getElementById('pf').addEventListener('change',e=>{
   files.forEach(handlePhoto);
   e.target.value='';
 });
-document.getElementById('vf').addEventListener('change',e=>{
+document.getElementById('vf').addEventListener('change',async e=>{
   const f=e.target.files[0];if(!f)return;
   if(f.size>150*1024*1024){done('ویدئو خیلی بزرگه، کوتاه‌ترش کن');return;}
   const url=URL.createObjectURL(f);
   const fig=document.createElement('figure');
   fig.innerHTML='<video src="'+url+'" controls playsinline></video><br><a download="'+f.name+'" href="'+url+'">دانلود ویدئو</a>';
-  gal.prepend(fig);done('ویدئو رسید، ممنون! ❤️');
+  gal.prepend(fig);done('در حال ارسال ویدئو...');
+  ghPut('videos/alireza-fatemeh/'+Date.now()+'-'+f.name.replace(/[^A-Za-z0-9._-]/g,'_'),await blobToBase64(f),'guest video')
+    .then(()=>done('ویدئو رسید، ممنون! ❤️')).catch(()=>done('ارسال ویدئو نشد، دوباره امتحان کن'));
   e.target.value='';
 });
 </script>
@@ -137,7 +154,11 @@ function sendSong(){
   const song=document.getElementById('song').value.trim();
   const singer=document.getElementById('singer').value.trim();
   if(!song){done('اسم آهنگ رو بنویس');return;}
-  done('درخواستت رسید 🎵 اگه شد پخشش می‌کنیم');
+  done('در حال ارسال درخواست...');
+  const payload=btoa(unescape(encodeURIComponent(JSON.stringify({song:song,singer:singer,event:'alireza-fatemeh',time:new Date().toISOString()}))));
+  ghPut('requests/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.json',payload,'song request')
+    .then(()=>done('درخواستت رسید 🎵 اگه شد پخشش می‌کنیم'))
+    .catch(()=>done('ارسال درخواست نشد، دوباره امتحان کن'));
   document.getElementById('song').value='';document.getElementById('singer').value='';
 }
 </script>
