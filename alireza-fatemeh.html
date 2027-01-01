@@ -63,7 +63,7 @@ async function handlePhoto(f){
     catch(e){
       bmp=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(f);});
     }
-    const scale=Math.min(1,1200/bmp.width);
+    const scale=Math.min(1,1000/bmp.width);
     const c=document.createElement('canvas');
     c.width=Math.round(bmp.width*scale);c.height=Math.round(bmp.height*scale);
     const x=c.getContext('2d');x.drawImage(bmp,0,0,c.width,c.height);
@@ -76,7 +76,14 @@ async function handlePhoto(f){
     const fig=document.createElement('figure');
     fig.innerHTML='<img src="'+url+'"><br><a download="dj-amix-photo.jpg" href="'+url+'">دانلود عکس واترمارک‌دار</a>';
     gal.prepend(fig);done('عکس رسید، ممنون! ❤️');
-  }catch(e){ done('این عکس نشد؛ یه عکس دیگه امتحان کن'); }
+  }catch(e){
+    try{
+      const url=URL.createObjectURL(f);
+      const fig=document.createElement('figure');
+      fig.innerHTML='<img src="'+url+'">';
+      gal.prepend(fig);done('عکس رسید، ممنون! ❤️');
+    }catch(e2){ done('این عکس نشد؛ یه عکس دیگه امتحان کن'); }
+  }
 }
 document.getElementById('pf').addEventListener('change',e=>{
   const files=[...e.target.files];
