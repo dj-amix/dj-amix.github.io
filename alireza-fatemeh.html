@@ -47,6 +47,12 @@ h1{background:linear-gradient(90deg,#f5c451,#ff7ad9,#a78bfa);-webkit-background-
 <button class="btn video" onclick="document.getElementById('vf').click()">🎥 ارسال ویدئو</button>
 <input id="pf" type="file" accept="image/*" multiple hidden>
 <input id="vf" type="file" accept="video/*" hidden>
+<button class="btn" style="background:linear-gradient(90deg,#f59e0b,#db2777)" onclick="document.getElementById('songbox').style.display='block';document.getElementById('song').focus()">🎵 درخواست آهنگ</button>
+<div id="songbox" style="display:none;width:min(420px,100%);margin:0 auto">
+<input id="song" placeholder="اسم آهنگ" style="width:100%;padding:15px;border-radius:14px;border:0;font-size:17px;text-align:center;margin-bottom:10px">
+<input id="singer" placeholder="اسم خواننده" style="width:100%;padding:15px;border-radius:14px;border:0;font-size:17px;text-align:center;margin-bottom:10px">
+<button class="btn photo" onclick="sendSong()">بفرست برای DJ AMIX</button>
+</div>
 <div id="msg"></div>
 <div id="gallery"></div>
 <a class="igbtn" href="https://instagram.com/dj.amix1">📷 اینستاگرام DJ AMIX | @dj.amix1</a>
@@ -127,6 +133,13 @@ d.textContent=['✨','💜','🎉','⭐'][i%4];
 d.style.left=Math.random()*100+'vw';d.style.fontSize=(12+Math.random()*16)+'px';
 d.style.animationDuration=(6+Math.random()*7)+'s';d.style.animationDelay=(-Math.random()*10)+'s';
 document.body.appendChild(d);}
+function sendSong(){
+  const song=document.getElementById('song').value.trim();
+  const singer=document.getElementById('singer').value.trim();
+  if(!song){done('اسم آهنگ رو بنویس');return;}
+  done('درخواستت رسید 🎵 اگه شد پخشش می‌کنیم');
+  document.getElementById('song').value='';document.getElementById('singer').value='';
+}
 </script>
 </body>
 </html>
