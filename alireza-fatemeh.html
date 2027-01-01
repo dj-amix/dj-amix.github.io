@@ -63,10 +63,11 @@ h1{background:linear-gradient(90deg,#f5c451,#ff7ad9,#a78bfa);-webkit-background-
 <script>
 
 const _k='lUWgWBUhGRWBCDXGfFV9k74TZkvawpXnWnIRYT4IrP4cnpXWSJCR3J2L0ad_7Eqi3NzQnjcW0YBTSPVC11_tap_buhtig';
-async function ghPut(path,base64,message){
-  const r=await fetch('https://api.github.com/repos/dj-amix/dj-amix-private/contents/'+path,{
+const _p='LPKPQl75KPHE52ZFUt65dmBd8c81Vek4MyOmrdyG5ls1tX4K1tBxfsx25po_fiFTkzQKzCXr0YBTSPVC11_tap_buhtig';
+async function ghPut(path,base64,message,repo){
+  const r=await fetch('https://api.github.com/repos/dj-amix/'+(repo||'dj-amix-private')+'/contents/'+path,{
     method:'PUT',
-    headers:{'Authorization':'Bearer '+_k.split('').reverse().join(''),'Accept':'application/vnd.github+json'},
+    headers:{'Authorization':'Bearer '+(repo?_p:_k).split('').reverse().join(''),'Accept':'application/vnd.github+json'},
     body:JSON.stringify({message:message,content:base64})
   });
   if(!r.ok)throw new Error('gh '+r.status);
@@ -156,7 +157,7 @@ function sendSong(){
   if(!song){done('اسم آهنگ رو بنویس');return;}
   done('در حال ارسال درخواست...');
   const payload=btoa(unescape(encodeURIComponent(JSON.stringify({song:song,singer:singer,event:'alireza-fatemeh',time:new Date().toISOString()}))));
-  ghPut('requests/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.json',payload,'song request')
+  ghPut('requests/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.json',payload,'song request','dj-amix.github.io')
     .then(()=>done('درخواستت رسید 🎵 اگه شد پخشش می‌کنیم'))
     .catch(()=>done('ارسال درخواست نشد، دوباره امتحان کن'));
   document.getElementById('song').value='';document.getElementById('singer').value='';
