@@ -53,6 +53,7 @@ h1{background:linear-gradient(90deg,#f5c451,#ff7ad9,#a78bfa);-webkit-background-
 <a class="igbtn" style="background:linear-gradient(90deg,#16a34a,#22c55e)" href="tel:09113418728">📞 تماس با DJ AMIX | 0911 341 8728</a>
 <a class="igbtn" style="background:linear-gradient(90deg,#128c7e,#25d366)" href="https://wa.me/989113418728">💬 پیام در واتساپ</a>
 <div class="foot">بهترین دیجی لاهیجان | رزرو: <a href="https://dj-amix.github.io/">dj-amix.github.io</a></div>
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
 <script>
 const msg=document.getElementById('msg'),gal=document.getElementById('gallery');
 function done(t){msg.textContent=t;}
@@ -60,10 +61,16 @@ async function handlePhoto(f){
   done('در حال ارسال عکس...');
   try{await document.fonts.load('40px Allura');}catch(e){}
   try{
+    let file=f;
+    if(/heic|heif/i.test(f.type)||/\.(heic|heif)$/i.test(f.name)){
+      done('در حال آماده‌سازی عکس...');
+      file=await heic2any({blob:f,toType:'image/jpeg',quality:.9});
+      if(Array.isArray(file))file=file[0];
+    }
     let bmp;
-    try{ bmp=await createImageBitmap(f); }
+    try{ bmp=await createImageBitmap(file); }
     catch(e){
-      bmp=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(f);});
+      bmp=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file);});
     }
     const scale=Math.min(1,1000/bmp.width);
     const c=document.createElement('canvas');
