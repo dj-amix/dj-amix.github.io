@@ -85,10 +85,10 @@ async function handlePhoto(f){
     const c=document.createElement('canvas');
     c.width=Math.round(bmp.width*scale);c.height=Math.round(bmp.height*scale);
     const x=c.getContext('2d');x.drawImage(bmp,0,0,c.width,c.height);
-    const fs=Math.max(26,c.width*0.045);
+    const fs=Math.max(20,c.width*0.032);
     x.font=fs+'px Allura, cursive';x.textAlign='right';
     x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=6;
-    x.fillStyle='rgba(255,255,255,.88)';
+    x.fillStyle='rgba(255,255,255,.75)';
     x.fillText('DJ AMIX',c.width-fs*0.7,c.height-fs*0.7);
     const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
     if(!blob)throw new Error('blob');
